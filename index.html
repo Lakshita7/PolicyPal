@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PolicyPal - AWS to GCP IAM Converter</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>PolicyPal</h1>
+            <p class="subtitle">Convert AWS IAM Policies to Google Cloud IAM Bindings</p>
+        </header>
+
+        <div class="main-content">
+            <div class="input-section">
+                <div class="policy-input-container">
+                    <div class="policy-input">
+                        <div class="input-header">
+                            <h3>AWS IAM Policy</h3>
+                            <button class="example-btn" onclick="loadExamplePolicy()">Load Example</button>
+                        </div>
+                        <textarea 
+                            id="aws-policy" 
+                            placeholder="Paste your AWS IAM policy JSON here..."
+                            spellcheck="false"
+                        ></textarea>
+                        <div class="input-footer">
+                            <span class="char-count" id="aws-char-count">0 characters</span>
+                            <button class="clear-btn" onclick="clearPolicy('aws')">Clear</button>
+                        </div>
+                    </div>
+                    
+                    <div class="policy-input">
+                        <div class="input-header">
+                            <h3>Google Cloud IAM Bindings</h3>
+                            <button class="copy-btn" onclick="copyToClipboard('gcp-policy')">Copy</button>
+                        </div>
+                        <textarea 
+                            id="gcp-policy" 
+                            placeholder="Converted Google Cloud IAM bindings will appear here..."
+                            readonly
+                            spellcheck="false"
+                        ></textarea>
+                        <div class="input-footer">
+                            <span class="char-count" id="gcp-char-count">0 characters</span>
+                            <button class="clear-btn" onclick="clearPolicy('gcp')">Clear</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="conversion-section">
+                <button class="convert-btn" onclick="convertPolicy()">
+                    <span class="btn-text">Convert Policy</span>
+                    <span class="btn-icon">→</span>
+                </button>
+            </div>
+
+            <div class="comparison-section" id="comparison-section" style="display: none;">
+                <h3>Policy Comparison & Differences</h3>
+                <div class="comparison-content" id="comparison-content">
+                    <!-- Comparison content will be populated here -->
+                </div>
+            </div>
+
+            <div class="help-section">
+                <h3>How to Use</h3>
+                <div class="help-content">
+                    <div class="help-item">
+                        <h4>1. Input AWS Policy</h4>
+                        <p>Paste your AWS IAM policy JSON in the left panel. The policy should be a valid JSON document with "Version", "Statement" fields.</p>
+                    </div>
+                    <div class="help-item">
+                        <h4>2. Convert</h4>
+                        <p>Click the "Convert Policy" button to transform your AWS policy into equivalent Google Cloud IAM bindings.</p>
+                    </div>
+                    <div class="help-item">
+                        <h4>3. Review Differences</h4>
+                        <p>Check the comparison section to understand key differences between AWS and GCP IAM models.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
